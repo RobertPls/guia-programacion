@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML — DevPath</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --accent:     #ea580c;
+      --accent-rgb: 234,88,12;
+      --accent-lt:  #fff7ed;
+      --accent2:    #c2410c;
+    }
+    .tab-btn.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="navbar-logo">🚀</div>
+    <span class="navbar-name">Dev<span>Path</span></span>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">🏠 Inicio</a></li>
+    <li><a href="python.html"><span class="lang-dot" style="background:#3b82f6"></span>Python</a></li>
+    <li><a href="html.html" class="active"><span class="lang-dot" style="background:#ea580c"></span>HTML</a></li>
+    <li><a href="css.html"><span class="lang-dot" style="background:#0891b2"></span>CSS</a></li>
+  </ul>
+</nav>
+
+<div class="guide-wrap">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow" style="background:#fff7ed;color:#ea580c;border-color:rgba(234,88,12,0.2)">🏗️ Lenguaje de Maquetado</div>
+    <h1>HTML</h1>
+    <p class="hero-desc">La estructura de toda página web. Sin HTML no hay web. Es el primer ladrillo que aprende todo desarrollador frontend.</p>
+    <div class="hero-badge-row">
+      <span class="tag tag-orange">No es un lenguaje de programación</span>
+      <span class="tag tag-green">Maquetado</span>
+      <span class="tag tag-blue">Corre en el navegador</span>
+      <span class="tag tag-gray">Desde 1991</span>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="showTab('resumen',this)">📖 Resumen</button>
+    <button class="tab-btn"        onclick="showTab('basicos',this)">🧱 Etiquetas esenciales</button>
+    <button class="tab-btn"        onclick="showTab('estructura',this)">🗂️ Estructura real</button>
+  </nav>
+
+  <!-- ══ RESUMEN ══ -->
+  <section id="tab-resumen" class="tab-panel active">
+
+    <h2 class="s-title"><span class="icon">❓</span>¿Qué es HTML y qué NO es?</h2>
+
+    <div class="card card-accent">
+      <p>
+        <strong>HTML no es un lenguaje de programación.</strong> No tiene lógica, no hace cálculos,
+        no toma decisiones. HTML es un <strong>lenguaje de maquetado (markup)</strong>: solo
+        describe la <em>estructura</em> y el <em>contenido</em> de una página.
+      </p>
+      <p>
+        Piensa en una casa: HTML es la <strong>estructura</strong> (paredes, puertas, ventanas).
+        CSS es la <strong>decoración</strong> (colores, texturas). JavaScript es la
+        <strong>electricidad</strong> (lo que hace que las cosas se muevan y funcionen).
+      </p>
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">Analogía del periódico</div>
+      <p>
+        HTML es como el borrador de un periódico escrito a mano: <strong>este es el título,
+        esto es un párrafo, esta es una imagen</strong>. No importa cómo se vea — eso viene
+        después con CSS. Lo importante es saber qué es qué.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🏷️</span>¿Qué son las etiquetas (tags)?</h2>
+    <p class="s-desc">El concepto central de HTML. Todo es una etiqueta.</p>
+
+    <div class="card">
+      <p>
+        HTML funciona con <strong>etiquetas (tags)</strong>. Cada etiqueta le dice al navegador
+        "esto es un título", "esto es un párrafo", "esto es una imagen". La mayoría tienen
+        etiqueta de apertura y de cierre.
+      </p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — anatomía de una etiqueta</span>
+      </div>
+      <pre><code><span class="cm">&lt;!-- Estructura de una etiqueta --&gt;</span>
+<span class="tg">&lt;nombreetiqueta</span> <span class="at">atributo</span>=<span class="vl">"valor"</span><span class="tg">&gt;</span>
+    Contenido que va adentro
+<span class="tg">&lt;/nombreetiqueta&gt;</span>
+
+<span class="cm">&lt;!-- Ejemplo real: un párrafo con clase --&gt;</span>
+<span class="tg">&lt;p</span> <span class="at">class</span>=<span class="vl">"intro"</span><span class="tg">&gt;</span>
+    Este es un párrafo de texto.
+<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Etiquetas que se cierran solas (no tienen contenido) --&gt;</span>
+<span class="tg">&lt;img</span> <span class="at">src</span>=<span class="vl">"foto.jpg"</span> <span class="at">alt</span>=<span class="vl">"Mi foto"</span> <span class="tg">/&gt;</span>
+<span class="tg">&lt;br /&gt;</span>   <span class="cm">&lt;!-- salto de línea --&gt;</span>
+<span class="tg">&lt;hr /&gt;</span>   <span class="cm">&lt;!-- línea horizontal --&gt;</span></code></pre>
+    </div>
+
+    <h3 class="s-sub">Atributos: las propiedades de las etiquetas</h3>
+    <p style="font-size:15.5px;color:var(--ink-2);margin-bottom:14px">Los <strong>atributos</strong> dan información adicional a las etiquetas. Van dentro de la etiqueta de apertura.</p>
+
+    <table class="guide-table">
+      <thead><tr><th>Atributo</th><th>En qué etiquetas</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td>class</td>    <td>Cualquiera</td>         <td>Asigna una clase para CSS/JS. Puede repetirse.</td></tr>
+        <tr><td>id</td>       <td>Cualquiera</td>         <td>Identificador único en la página. No repetir.</td></tr>
+        <tr><td>src</td>      <td>&lt;img&gt;, &lt;script&gt;</td><td>Ruta del archivo a cargar</td></tr>
+        <tr><td>href</td>     <td>&lt;a&gt;, &lt;link&gt;</td>   <td>URL de destino del enlace</td></tr>
+        <tr><td>alt</td>      <td>&lt;img&gt;</td>         <td>Texto alternativo si la imagen no carga (y para accesibilidad)</td></tr>
+        <tr><td>type</td>     <td>&lt;input&gt;, &lt;button&gt;</td><td>Tipo de campo: text, email, password, submit…</td></tr>
+        <tr><td>placeholder</td><td>&lt;input&gt;</td>    <td>Texto de ejemplo dentro del campo vacío</td></tr>
+        <tr><td>style</td>    <td>Cualquiera</td>         <td>CSS directo. Evitar en proyectos reales.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🌐</span>¿Cómo ve el HTML el navegador?</h2>
+
+    <div class="card">
+      <p>
+        Cuando abres una página, el navegador descarga el archivo HTML y lo convierte en un árbol
+        de objetos llamado <strong>DOM (Document Object Model)</strong>. Cada etiqueta se convierte
+        en un nodo del árbol. CSS y JavaScript trabajan sobre ese árbol para decorarlo y hacerlo
+        interactivo.
+      </p>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-emoji">💡</span>
+      <div class="callout-body">
+        Puedes ver el DOM de cualquier página web haciendo clic derecho → "Inspeccionar" en tu navegador. Es la herramienta más poderosa para aprender HTML y CSS: estudia cómo están hechas las páginas que te gustan.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ ETIQUETAS ESENCIALES ══ -->
+  <section id="tab-basicos" class="tab-panel">
+
+    <h2 class="s-title"><span class="icon">📝</span>Texto y títulos</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — texto</span>
+      </div>
+      <pre><code><span class="cm">&lt;!-- Títulos: h1 es el más grande, h6 el más pequeño --&gt;</span>
+<span class="tg">&lt;h1&gt;</span>Título principal de la página<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;h2&gt;</span>Sección importante<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;h3&gt;</span>Subsección<span class="tg">&lt;/h3&gt;</span>
+
+<span class="cm">&lt;!-- Párrafo --&gt;</span>
+<span class="tg">&lt;p&gt;</span>Este es un párrafo. HTML agrega espacio automáticamente entre párrafos.<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Negrita e itálica --&gt;</span>
+<span class="tg">&lt;p&gt;</span>
+  Este texto tiene una palabra en <span class="tg">&lt;strong&gt;</span>negrita<span class="tg">&lt;/strong&gt;</span>
+  y otra en <span class="tg">&lt;em&gt;</span>cursiva<span class="tg">&lt;/em&gt;</span>.
+<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Salto de línea --&gt;</span>
+<span class="tg">&lt;p&gt;</span>Primera línea.<span class="tg">&lt;br&gt;</span>Segunda línea del mismo párrafo.<span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Código o texto monoespaciado --&gt;</span>
+<span class="tg">&lt;p&gt;</span>El comando es <span class="tg">&lt;code&gt;</span>python main.py<span class="tg">&lt;/code&gt;</span><span class="tg">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Comentarios — no se ven en el navegador --&gt;</span>
+<span class="cm">&lt;!-- Esto es un comentario HTML --&gt;</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🔗</span>Enlaces e imágenes</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — links e imágenes</span>
+      </div>
+      <pre><code><span class="cm">&lt;!-- Enlace a otra página --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://google.com"</span><span class="tg">&gt;</span>Ir a Google<span class="tg">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Enlace que abre en nueva pestaña --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://google.com"</span> <span class="at">target</span>=<span class="vl">"_blank"</span><span class="tg">&gt;</span>Abrir en nueva pestaña<span class="tg">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Enlace a otra página del mismo proyecto --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"contacto.html"</span><span class="tg">&gt;</span>Contacto<span class="tg">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Enlace a una sección de la misma página (id) --&gt;</span>
+<span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"#sobre-mi"</span><span class="tg">&gt;</span>Ir a Sobre mí<span class="tg">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Imagen --&gt;</span>
+<span class="tg">&lt;img</span>
+  <span class="at">src</span>=<span class="vl">"foto.jpg"</span>
+  <span class="at">alt</span>=<span class="vl">"Descripción de la foto"</span>
+  <span class="at">width</span>=<span class="vl">"300"</span>
+<span class="tg">/&gt;</span>
+
+<span class="cm">&lt;!-- Imagen desde Internet --&gt;</span>
+<span class="tg">&lt;img</span> <span class="at">src</span>=<span class="vl">"https://ejemplo.com/imagen.jpg"</span> <span class="at">alt</span>=<span class="vl">"Imagen externa"</span> <span class="tg">/&gt;</span></code></pre>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-emoji">⚠️</span>
+      <div class="callout-body">El atributo <strong>alt</strong> en las imágenes no es opcional. Lo usan los lectores de pantalla para personas con discapacidad visual, y los buscadores para indexar tus imágenes. Siempre ponlo.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📋</span>Listas</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — listas</span>
+      </div>
+      <pre><code><span class="cm">&lt;!-- Lista no ordenada (puntos) --&gt;</span>
+<span class="tg">&lt;ul&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Manzana<span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Banana<span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Cereza<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ul&gt;</span>
+
+<span class="cm">&lt;!-- Lista ordenada (números) --&gt;</span>
+<span class="tg">&lt;ol&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Precalentar el horno<span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Mezclar ingredientes<span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Hornear 30 minutos<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ol&gt;</span>
+
+<span class="cm">&lt;!-- Lista anidada --&gt;</span>
+<span class="tg">&lt;ul&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Frutas
+    <span class="tg">&lt;ul&gt;</span>
+      <span class="tg">&lt;li&gt;</span>Tropicales<span class="tg">&lt;/li&gt;</span>
+      <span class="tg">&lt;li&gt;</span>Cítricas<span class="tg">&lt;/li&gt;</span>
+    <span class="tg">&lt;/ul&gt;</span>
+  <span class="tg">&lt;/li&gt;</span>
+  <span class="tg">&lt;li&gt;</span>Verduras<span class="tg">&lt;/li&gt;</span>
+<span class="tg">&lt;/ul&gt;</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📊</span>Tablas</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — tabla</span>
+      </div>
+      <pre><code><span class="tg">&lt;table&gt;</span>
+  <span class="tg">&lt;thead&gt;</span>                     <span class="cm">&lt;!-- cabecera --&gt;</span>
+    <span class="tg">&lt;tr&gt;</span>                       <span class="cm">&lt;!-- fila --&gt;</span>
+      <span class="tg">&lt;th&gt;</span>Nombre<span class="tg">&lt;/th&gt;</span>           <span class="cm">&lt;!-- celda de cabecera --&gt;</span>
+      <span class="tg">&lt;th&gt;</span>Edad<span class="tg">&lt;/th&gt;</span>
+      <span class="tg">&lt;th&gt;</span>Ciudad<span class="tg">&lt;/th&gt;</span>
+    <span class="tg">&lt;/tr&gt;</span>
+  <span class="tg">&lt;/thead&gt;</span>
+  <span class="tg">&lt;tbody&gt;</span>                     <span class="cm">&lt;!-- cuerpo --&gt;</span>
+    <span class="tg">&lt;tr&gt;</span>
+      <span class="tg">&lt;td&gt;</span>Ana<span class="tg">&lt;/td&gt;</span>              <span class="cm">&lt;!-- celda normal --&gt;</span>
+      <span class="tg">&lt;td&gt;</span>28<span class="tg">&lt;/td&gt;</span>
+      <span class="tg">&lt;td&gt;</span>Bogotá<span class="tg">&lt;/td&gt;</span>
+    <span class="tg">&lt;/tr&gt;</span>
+    <span class="tg">&lt;tr&gt;</span>
+      <span class="tg">&lt;td&gt;</span>Luis<span class="tg">&lt;/td&gt;</span>
+      <span class="tg">&lt;td&gt;</span>34<span class="tg">&lt;/td&gt;</span>
+      <span class="tg">&lt;td&gt;</span>Lima<span class="tg">&lt;/td&gt;</span>
+    <span class="tg">&lt;/tr&gt;</span>
+  <span class="tg">&lt;/tbody&gt;</span>
+<span class="tg">&lt;/table&gt;</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📥</span>Formularios</h2>
+    <p class="s-desc">Los formularios son la forma en que los usuarios envían datos: login, registro, búsquedas.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — formulario de contacto</span>
+      </div>
+      <pre><code><span class="tg">&lt;form</span> <span class="at">action</span>=<span class="vl">"/enviar"</span> <span class="at">method</span>=<span class="vl">"POST"</span><span class="tg">&gt;</span>
+
+  <span class="cm">&lt;!-- Campo de texto --&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="vl">"nombre"</span><span class="tg">&gt;</span>Tu nombre<span class="tg">&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="vl">"text"</span> <span class="at">id</span>=<span class="vl">"nombre"</span> <span class="at">name</span>=<span class="vl">"nombre"</span> <span class="at">placeholder</span>=<span class="vl">"Ana García"</span> <span class="tg">/&gt;</span>
+
+  <span class="cm">&lt;!-- Campo de email --&gt;</span>
+  <span class="tg">&lt;label</span> <span class="at">for</span>=<span class="vl">"email"</span><span class="tg">&gt;</span>Correo electrónico<span class="tg">&lt;/label&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="vl">"email"</span> <span class="at">id</span>=<span class="vl">"email"</span> <span class="at">name</span>=<span class="vl">"email"</span> <span class="at">required</span> <span class="tg">/&gt;</span>
+
+  <span class="cm">&lt;!-- Contraseña --&gt;</span>
+  <span class="tg">&lt;input</span> <span class="at">type</span>=<span class="vl">"password"</span> <span class="at">name</span>=<span class="vl">"password"</span> <span class="tg">/&gt;</span>
+
+  <span class="cm">&lt;!-- Área de texto grande --&gt;</span>
+  <span class="tg">&lt;textarea</span> <span class="at">name</span>=<span class="vl">"mensaje"</span> <span class="at">rows</span>=<span class="vl">"4"</span> <span class="at">placeholder</span>=<span class="vl">"Tu mensaje..."</span><span class="tg">&gt;&lt;/textarea&gt;</span>
+
+  <span class="cm">&lt;!-- Selector --&gt;</span>
+  <span class="tg">&lt;select</span> <span class="at">name</span>=<span class="vl">"pais"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="vl">"co"</span><span class="tg">&gt;</span>Colombia<span class="tg">&lt;/option&gt;</span>
+    <span class="tg">&lt;option</span> <span class="at">value</span>=<span class="vl">"pe"</span><span class="tg">&gt;</span>Perú<span class="tg">&lt;/option&gt;</span>
+  <span class="tg">&lt;/select&gt;</span>
+
+  <span class="cm">&lt;!-- Botón de envío --&gt;</span>
+  <span class="tg">&lt;button</span> <span class="at">type</span>=<span class="vl">"submit"</span><span class="tg">&gt;</span>Enviar<span class="tg">&lt;/button&gt;</span>
+
+<span class="tg">&lt;/form&gt;</span></code></pre>
+    </div>
+
+  </section>
+
+  <!-- ══ ESTRUCTURA REAL ══ -->
+  <section id="tab-estructura" class="tab-panel">
+
+    <h2 class="s-title"><span class="icon">🏠</span>Estructura base de toda página HTML</h2>
+    <p class="s-desc">Todo archivo HTML empieza igual. Esta es la plantilla que usarás siempre.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — plantilla completa</span>
+      </div>
+      <pre><code><span class="cm">&lt;!-- Doctype: le dice al navegador que es HTML5 --&gt;</span>
+<span class="tg">&lt;!DOCTYPE html&gt;</span>
+
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="vl">"es"</span><span class="tg">&gt;</span>
+
+  <span class="tg">&lt;head&gt;</span>
+    <span class="cm">&lt;!-- Codificación de caracteres: siempre UTF-8 --&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span> <span class="tg">/&gt;</span>
+
+    <span class="cm">&lt;!-- Responsive: la página se adapta al móvil --&gt;</span>
+    <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="vl">"viewport"</span> <span class="at">content</span>=<span class="vl">"width=device-width, initial-scale=1.0"</span> <span class="tg">/&gt;</span>
+
+    <span class="cm">&lt;!-- Título que aparece en la pestaña del navegador --&gt;</span>
+    <span class="tg">&lt;title&gt;</span>Mi Página Web<span class="tg">&lt;/title&gt;</span>
+
+    <span class="cm">&lt;!-- Enlazar archivo CSS externo --&gt;</span>
+    <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="vl">"stylesheet"</span> <span class="at">href</span>=<span class="vl">"styles.css"</span> <span class="tg">/&gt;</span>
+  <span class="tg">&lt;/head&gt;</span>
+
+  <span class="tg">&lt;body&gt;</span>
+    <span class="cm">&lt;!-- Todo el contenido visible va aquí --&gt;</span>
+
+    <span class="tg">&lt;header&gt;</span>
+      <span class="tg">&lt;nav&gt;</span>
+        <span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"/"</span><span class="tg">&gt;</span>Inicio<span class="tg">&lt;/a&gt;</span>
+        <span class="tg">&lt;a</span> <span class="at">href</span>=<span class="vl">"/sobre"</span><span class="tg">&gt;</span>Sobre mí<span class="tg">&lt;/a&gt;</span>
+      <span class="tg">&lt;/nav&gt;</span>
+    <span class="tg">&lt;/header&gt;</span>
+
+    <span class="tg">&lt;main&gt;</span>
+      <span class="tg">&lt;h1&gt;</span>Bienvenido a mi página<span class="tg">&lt;/h1&gt;</span>
+      <span class="tg">&lt;p&gt;</span>Este es el contenido principal.<span class="tg">&lt;/p&gt;</span>
+    <span class="tg">&lt;/main&gt;</span>
+
+    <span class="tg">&lt;footer&gt;</span>
+      <span class="tg">&lt;p&gt;</span>© 2024 Mi nombre<span class="tg">&lt;/p&gt;</span>
+    <span class="tg">&lt;/footer&gt;</span>
+
+    <span class="cm">&lt;!-- JavaScript va al final, antes de cerrar body --&gt;</span>
+    <span class="tg">&lt;script</span> <span class="at">src</span>=<span class="vl">"script.js"</span><span class="tg">&gt;&lt;/script&gt;</span>
+  <span class="tg">&lt;/body&gt;</span>
+
+<span class="tg">&lt;/html&gt;</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📐</span>Etiquetas semánticas — HTML moderno</h2>
+    <p class="s-desc">HTML5 introdujo etiquetas que describen el <em>significado</em> del contenido, no solo su apariencia. Esto ayuda a Google y a los lectores de pantalla.</p>
+
+    <table class="guide-table">
+      <thead><tr><th>Etiqueta</th><th>Uso</th><th>Alternativa antigua</th></tr></thead>
+      <tbody>
+        <tr><td>&lt;header&gt;</td>  <td>Cabecera de la página o sección</td>         <td>&lt;div id="header"&gt;</td></tr>
+        <tr><td>&lt;nav&gt;</td>     <td>Menú de navegación</td>                       <td>&lt;div id="nav"&gt;</td></tr>
+        <tr><td>&lt;main&gt;</td>    <td>Contenido principal (uno por página)</td>     <td>&lt;div id="main"&gt;</td></tr>
+        <tr><td>&lt;section&gt;</td> <td>Sección temática con título</td>              <td>&lt;div class="section"&gt;</td></tr>
+        <tr><td>&lt;article&gt;</td> <td>Contenido independiente (post, noticia)</td>  <td>&lt;div class="article"&gt;</td></tr>
+        <tr><td>&lt;aside&gt;</td>   <td>Contenido secundario, barra lateral</td>      <td>&lt;div id="sidebar"&gt;</td></tr>
+        <tr><td>&lt;footer&gt;</td>  <td>Pie de página</td>                            <td>&lt;div id="footer"&gt;</td></tr>
+        <tr><td>&lt;figure&gt;</td>  <td>Imagen con su descripción</td>               <td>&lt;div class="img"&gt;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-tip">
+      <span class="callout-emoji">🎯</span>
+      <div class="callout-body">
+        <strong>Regla de oro:</strong> usa <em>&lt;div&gt;</em> y <em>&lt;span&gt;</em> solo cuando ninguna etiqueta semántica encaje. Un buen HTML semántico le dice a Google <em>de qué trata</em> tu página, lo cual mejora el posicionamiento (SEO).
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🗂️</span>div vs span — los contenedores genéricos</h2>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">📦</div>
+        <div class="concept-title">&lt;div&gt; — bloque</div>
+        <p class="concept-desc">Contenedor de <strong>bloque</strong>: ocupa toda la línea. Se usa para agrupar secciones, columnas, tarjetas. Con CSS le das tamaño y posición.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🏷️</div>
+        <div class="concept-title">&lt;span&gt; — en línea</div>
+        <p class="concept-desc">Contenedor <strong>en línea</strong>: no rompe el flujo del texto. Se usa para marcar una palabra o frase para darle estilo con CSS.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">html — div y span</span>
+      </div>
+      <pre><code><span class="cm">&lt;!-- div: agrupa elementos en bloque --&gt;</span>
+<span class="tg">&lt;div</span> <span class="at">class</span>=<span class="vl">"tarjeta"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;h2&gt;</span>Título<span class="tg">&lt;/h2&gt;</span>
+  <span class="tg">&lt;p&gt;</span>Descripción de la tarjeta.<span class="tg">&lt;/p&gt;</span>
+<span class="tg">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- span: marca texto dentro de un párrafo --&gt;</span>
+<span class="tg">&lt;p&gt;</span>
+  El precio es
+  <span class="tg">&lt;span</span> <span class="at">class</span>=<span class="vl">"precio-destacado"</span><span class="tg">&gt;</span>$99.99<span class="tg">&lt;/span&gt;</span>
+  por mes.
+<span class="tg">&lt;/p&gt;</span></code></pre>
+    </div>
+
+  </section>
+
+  <footer class="guide-footer">
+    <div class="footer-brand">Dev<span>Path</span> — HTML</div>
+    <div class="footer-note">Siguiente: CSS →</div>
+  </footer>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

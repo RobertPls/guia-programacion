@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python — DevPath</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --accent:     #2563eb;
+      --accent-rgb: 37,99,235;
+      --accent-lt:  #eff6ff;
+      --accent2:    #4b8bbe;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="navbar-logo">🚀</div>
+    <span class="navbar-name">Dev<span>Path</span></span>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">🏠 Inicio</a></li>
+    <li><a href="python.html" class="active"><span class="lang-dot" style="background:#3b82f6"></span>Python</a></li>
+    <li><a href="html.html"><span class="lang-dot" style="background:#ea580c"></span>HTML</a></li>
+    <li><a href="css.html"><span class="lang-dot" style="background:#0891b2"></span>CSS</a></li>
+  </ul>
+</nav>
+
+<div class="guide-wrap">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">🐍 Lenguaje de Programación</div>
+    <h1>Python</h1>
+    <p class="hero-desc">El lenguaje más popular del mundo. Ideal para comenzar, poderoso para avanzar. Lo usan desde estudiantes hasta ingenieros de Google.</p>
+    <div class="hero-badge-row">
+      <span class="tag tag-blue">Interpretado</span>
+      <span class="tag tag-green">Multiplataforma</span>
+      <span class="tag tag-purple">IA · Web · Datos · Scripts</span>
+      <span class="tag tag-orange">Desde 1991</span>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="showTab('resumen',this)">📖 Resumen</button>
+    <button class="tab-btn"        onclick="showTab('instalacion',this)">⚙️ Instalación</button>
+    <button class="tab-btn"        onclick="showTab('basicos',this)">🧱 Básicos</button>
+  </nav>
+
+  <!-- ══════════ TAB: RESUMEN ══════════ -->
+  <section id="tab-resumen" class="tab-panel active">
+
+    <h2 class="s-title"><span class="icon">📜</span>La historia de Python</h2>
+    <p class="s-desc">De dónde viene y por qué importa conocer su origen.</p>
+
+    <div class="card card-accent">
+      <p>
+        Era <strong>diciembre de 1989</strong>. Guido van Rossum, un programador holandés, tenía
+        vacaciones de Navidad y decidió usarlas para construir el lenguaje que tenía en mente
+        desde hacía tiempo. Lo llamó <strong>Python</strong> — no por la serpiente, sino por el
+        grupo de comedia inglés <em>Monty Python's Flying Circus</em>, que le encantaba.
+      </p>
+      <p>
+        En <strong>febrero de 1991</strong> publicó la primera versión. Nadie imaginaba que ese
+        proyecto navideño se convertiría en el lenguaje más usado del mundo más de 30 años después.
+      </p>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">📅</div>
+        <div class="concept-title">1991 — Nace Python 0.9.0</div>
+        <p class="concept-desc">Primera versión pública. Ya tenía clases, funciones y manejo de excepciones.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔢</div>
+        <div class="concept-title">2000 — Python 2.0</div>
+        <p class="concept-desc">Gran salto. Se añade recolección de basura y comprensión de listas.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🚀</div>
+        <div class="concept-title">2008 — Python 3.0</div>
+        <p class="concept-desc">Rediseño completo. No compatible con Python 2. El Python moderno que usamos hoy.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🏆</div>
+        <div class="concept-title">2024 — #1 del mundo</div>
+        <p class="concept-desc">Primer lugar en TIOBE, Stack Overflow y GitHub. Reina de la IA y el data science.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🔄</span>¿Cómo funciona Python?</h2>
+    <p class="s-desc">Para entender Python hay que entender qué pasa cuando ejecutas tu código.</p>
+
+    <div class="card">
+      <p>
+        Python es un <strong>lenguaje interpretado</strong>. Esto significa que cuando escribes
+        código en Python y lo ejecutas, no se convierte directamente en instrucciones para el
+        procesador. En cambio, hay un programa intermediario — el <strong>intérprete</strong> —
+        que lo lee y ejecuta.
+      </p>
+    </div>
+
+    <h3 class="s-sub">El viaje de tu código: paso a paso</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Escribes código en un archivo .py</div>
+          <p>Tu archivo <em>hola.py</em> contiene texto legible: <em>print("Hola mundo")</em>. La computadora todavía no puede ejecutar eso directamente.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">CPython lee y analiza el código</div>
+          <p><strong>CPython</strong> (el intérprete oficial de Python, escrito en C) verifica que tu código esté bien escrito — como revisar la gramática antes de entregar un texto.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Se genera Bytecode</div>
+          <p>El código se convierte en <strong>bytecode</strong>: instrucciones compactas que Python sí puede entender. Se guarda en la carpeta <em>__pycache__</em> como archivo <em>.pyc</em>. Si vuelves a ejecutar el mismo archivo sin cambios, reutiliza este bytecode para ir más rápido.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">La Python Virtual Machine (PVM) lo ejecuta</div>
+          <p>La <strong>PVM</strong> es el motor final. Lee el bytecode instrucción por instrucción y le dice al procesador qué hacer. Gracias a ella, el mismo código corre igual en Windows, Mac o Linux.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-emoji">💡</span>
+      <div class="callout-body">
+        <strong>En resumen:</strong> Tu código (.py) → CPython lo analiza → genera bytecode (.pyc) → la PVM lo ejecuta en tu computadora. Todo esto pasa en décimas de segundo cuando escribes <em>python hola.py</em>.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🏠</span>Entornos Virtuales — el concepto más importante</h2>
+    <p class="s-desc">Esto confunde a muchos principiantes, pero es simple y crucial entenderlo.</p>
+
+    <div class="analogy">
+      <div class="analogy-label">Analogía del apartamento</div>
+      <p>
+        Imagina que vives en un edificio compartido (tu computadora). Si instalas Python y sus
+        librerías directamente ahí, todos los proyectos comparten el mismo espacio. Un día
+        el Proyecto A necesita la librería X versión 1 y el Proyecto B necesita la versión 3.
+        <strong>Conflicto.</strong> Los entornos virtuales son como darle a cada proyecto
+        <strong>su propio apartamento privado</strong> — con su propio Python, sus propias librerías,
+        sin interferir con nadie más.
+      </p>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-card" style="border-top: 3px solid var(--red)">
+        <div class="concept-icon">❌</div>
+        <div class="concept-title">Sin entorno virtual</div>
+        <p class="concept-desc">Todo instalado globalmente. Un pip install puede romper otro proyecto. Imposible reproducir en otro equipo.</p>
+      </div>
+      <div class="concept-card" style="border-top: 3px solid var(--green)">
+        <div class="concept-icon">✅</div>
+        <div class="concept-title">Con entorno virtual</div>
+        <p class="concept-desc">Cada proyecto tiene su versión exacta de todo. Portables, reproducibles, sin conflictos. Es el estándar profesional.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📁</span>Archivos y extensiones en Python</h2>
+    <p class="s-desc">Qué es cada archivo que verás en un proyecto Python.</p>
+
+    <table class="guide-table">
+      <thead><tr><th>Archivo</th><th>Qué es</th><th>¿Lo creas tú?</th></tr></thead>
+      <tbody>
+        <tr><td>.py</td>             <td>Tu código fuente — lo que escribes y editas</td>                               <td>✅ Sí</td></tr>
+        <tr><td>.pyc</td>            <td>Bytecode compilado (caché automática). No lo toques.</td>                     <td>❌ Automático</td></tr>
+        <tr><td>__pycache__/</td>    <td>Carpeta donde Python guarda los .pyc</td>                                     <td>❌ Automático</td></tr>
+        <tr><td>__init__.py</td>     <td>Marca una carpeta como "paquete" Python, para poder importarla</td>           <td>✅ Tú lo creas (puede estar vacío)</td></tr>
+        <tr><td>requirements.txt</td><td>Lista de todas las librerías del proyecto con sus versiones exactas</td>      <td>✅ Con pip freeze</td></tr>
+        <tr><td>.env</td>            <td>Variables secretas: contraseñas, API keys. Nunca sube a GitHub</td>           <td>✅ Sí</td></tr>
+        <tr><td>.gitignore</td>      <td>Lista de archivos que Git debe ignorar (venv, .env, __pycache__)</td>          <td>✅ Sí</td></tr>
+        <tr><td>venv/ o .venv/</td>  <td>La carpeta del entorno virtual. Nunca se sube a Git.</td>                    <td>❌ Generada por venv</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <!-- ══════════ TAB: INSTALACIÓN ══════════ -->
+  <section id="tab-instalacion" class="tab-panel">
+
+    <h2 class="s-title"><span class="icon">⬇️</span>Instalar Python desde cero</h2>
+    <p class="s-desc">Sigue estos pasos en orden. Al final tendrás todo listo para tu primer proyecto real.</p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Descarga Python desde python.org</div>
+          <p>Ve a <strong>python.org/downloads</strong>. El sitio detecta tu sistema operativo automáticamente y te muestra la versión más reciente (Python 3.12 o superior). Descarga el instalador.</p>
+          <div class="callout callout-warn">
+            <span class="callout-emoji">⚠️</span>
+            <div class="callout-body">Siempre descarga desde <strong>python.org oficial</strong>. Busca en Google "python.org" y entra directo. Evita instaladores de otros sitios que pueden incluir programas no deseados.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Ejecuta el instalador</div>
+
+          <h4 class="s-sub" style="margin-top:12px">🪟 Windows</h4>
+          <p>Abre el archivo <em>.exe</em> descargado. <strong>Antes de hacer clic en "Install Now", marca la casilla "Add Python to PATH".</strong> Sin esa casilla, no podrás usar Python desde la terminal. Es el error más común de principiantes.</p>
+
+          <h4 class="s-sub">🍎 macOS</h4>
+          <p>Abre el <em>.pkg</em> y sigue los pasos. Después de instalar, abre la carpeta Python en Aplicaciones y ejecuta el script <em>"Install Certificates.command"</em> — es necesario para que Python pueda conectarse a Internet de forma segura.</p>
+
+          <h4 class="s-sub">🐧 Linux (Ubuntu/Debian)</h4>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code><span class="cm"># Actualiza la lista de paquetes</span>
+sudo apt update
+
+<span class="cm"># Instala Python 3, pip y venv</span>
+sudo apt install python3 python3-pip python3-venv -y</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Verifica la instalación — abre tu terminal</div>
+          <p>En Windows busca "cmd" o "PowerShell". En Mac/Linux abre "Terminal".</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code><span class="cm"># Debe mostrar: Python 3.x.x</span>
+python --version        <span class="cm"># Windows</span>
+python3 --version       <span class="cm"># macOS / Linux</span>
+
+<span class="cm"># Verifica pip (el gestor de paquetes)</span>
+pip --version
+pip3 --version          <span class="cm"># macOS / Linux</span></code></pre>
+          </div>
+          <div class="callout callout-good">
+            <span class="callout-emoji">✅</span>
+            <div class="callout-body">Si ves el número de versión, ¡Python está instalado correctamente! Si da error "command not found", el PATH no está configurado — en Windows vuelve al instalador y asegúrate de marcar "Add to PATH".</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Instala virtualenv</div>
+          <p>Python trae <em>venv</em> integrado, pero <strong>virtualenv</strong> es más potente y es el estándar en proyectos profesionales.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code>pip install virtualenv
+pip3 install virtualenv  <span class="cm"># macOS / Linux</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Crea tu primer proyecto con entorno virtual</div>
+          <p>Esta es <strong>la rutina que harás para CADA proyecto nuevo</strong>. Grábatela.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code><span class="cm"># 1. Crea la carpeta de tu proyecto</span>
+mkdir mi_proyecto
+cd mi_proyecto
+
+<span class="cm"># 2. Crea el entorno virtual (carpeta llamada "venv")</span>
+python -m venv venv         <span class="cm"># Windows</span>
+python3 -m venv venv        <span class="cm"># macOS / Linux</span>
+
+<span class="cm"># — alternativa con virtualenv —</span>
+virtualenv venv</code></pre>
+          </div>
+          <p>Verás que se creó una carpeta <em>venv/</em> en tu proyecto. <strong>Nunca edites nada dentro de esa carpeta.</strong> Es el apartamento privado de tu proyecto.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Activa el entorno virtual</div>
+          <div class="callout callout-warn">
+            <span class="callout-emoji">⚠️</span>
+            <div class="callout-body"><strong>Debes activar el entorno cada vez que abras la terminal.</strong> Sabrás que está activo porque verás <em>(venv)</em> al inicio del prompt. Si no está activo, las librerías que instalas van al entorno global.</div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code><span class="cm"># Windows — CMD</span>
+venv\Scripts\activate.bat
+
+<span class="cm"># Windows — PowerShell</span>
+venv\Scripts\Activate.ps1
+
+<span class="cm"># macOS / Linux</span>
+source venv/bin/activate
+
+<span class="cm"># El prompt cambia a algo como:</span>
+<span class="cm"># (venv) usuario@maquina:~/mi_proyecto$</span>
+
+<span class="cm"># Para desactivar (cuando termines)</span>
+deactivate</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Instala librerías y genera requirements.txt</div>
+          <p>Con el entorno activo, instala las librerías que necesita tu proyecto. Luego "congela" las versiones exactas en <em>requirements.txt</em> — este archivo es el que sí subes a Git.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code><span class="cm"># Instala librerías que necesites (ejemplos)</span>
+pip install requests
+pip install flask
+
+<span class="cm"># Guarda TODAS las dependencias con sus versiones exactas</span>
+pip freeze > requirements.txt
+
+<span class="cm"># El archivo resultante luce así:
+# Flask==3.0.3
+# requests==2.32.3
+# Werkzeug==3.0.3
+# ...</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <div class="step-title">Clonar el proyecto en otro equipo — consumir requirements.txt</div>
+          <p>Cuando alguien más descarga tu proyecto (o tú lo instales en otro equipo), solo necesita estos pasos:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span class="code-lang">bash</span>
+            </div>
+            <pre><code><span class="cm"># 1. Clonar desde Git</span>
+git clone https://github.com/usuario/mi_proyecto.git
+cd mi_proyecto
+
+<span class="cm"># 2. Crear y activar entorno virtual</span>
+python3 -m venv venv
+source venv/bin/activate
+
+<span class="cm"># 3. Instalar TODAS las dependencias de una vez</span>
+pip install -r requirements.txt
+
+<span class="cm"># ¡Listo! El entorno es idéntico al original</span></code></pre>
+          </div>
+          <div class="callout callout-good">
+            <span class="callout-emoji">✅</span>
+            <div class="callout-body">Con este flujo garantizas que el proyecto funciona igual en tu máquina, en la de un compañero y en el servidor de producción. Es la base de todo trabajo en equipo con Python.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📂</span>Estructura recomendada de proyecto</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">estructura de carpetas</span>
+      </div>
+      <pre><code>mi_proyecto/
+├── venv/                 <span class="cm">← entorno virtual (NO subir a git)</span>
+├── src/
+│   ├── __init__.py       <span class="cm">← marca la carpeta como paquete</span>
+│   └── main.py           <span class="cm">← punto de entrada del programa</span>
+├── tests/
+│   └── test_main.py
+├── .env                  <span class="cm">← variables secretas (NO subir a git)</span>
+├── .gitignore            <span class="cm">← le dice a Git qué ignorar</span>
+├── requirements.txt      <span class="cm">← SÍ se sube a git</span>
+└── README.md             <span class="cm">← descripción del proyecto</span></code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">.gitignore — copia esto en tu proyecto</span>
+      </div>
+      <pre><code>venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store        <span class="cm"># macOS</span>
+Thumbs.db        <span class="cm"># Windows</span></code></pre>
+    </div>
+
+  </section>
+
+  <!-- ══════════ TAB: BÁSICOS ══════════ -->
+  <section id="tab-basicos" class="tab-panel">
+
+    <h2 class="s-title"><span class="icon">▶️</span>El punto de entrada: main</h2>
+
+    <div class="card card-accent">
+      <p>
+        En Python no es obligatorio tener una función <em>main</em>. Puedes escribir código
+        directamente y funciona. Pero el estándar profesional es usar el bloque
+        <em>if __name__ == "__main__"</em>. ¿Por qué? Porque si alguien importa tu archivo
+        como librería, el código dentro de ese bloque <strong>no se ejecutará automáticamente</strong>.
+        Protege tu código de ejecuciones accidentales.
+      </p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — main.py</span>
+      </div>
+      <pre><code><span class="cm"># Define la lógica principal en una función</span>
+<span class="kw">def</span> <span class="fn">main</span>():
+    <span class="fn">print</span>(<span class="st">"¡Hola, Python!"</span>)
+
+<span class="cm"># Este bloque solo corre cuando ejecutas el archivo directamente</span>
+<span class="cm"># No corre si alguien hace: import main</span>
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    <span class="fn">main</span>()</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📦</span>Variables y tipos de datos</h2>
+    <p class="s-desc">En Python no necesitas declarar el tipo — él lo adivina solo.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python</span>
+      </div>
+      <pre><code><span class="cm"># Python deduce el tipo automáticamente</span>
+<span class="var">nombre</span>   = <span class="st">"Ana"</span>           <span class="cm"># str  — texto</span>
+<span class="var">edad</span>     = <span class="nm">28</span>              <span class="cm"># int  — entero</span>
+<span class="var">altura</span>   = <span class="nm">1.65</span>            <span class="cm"># float — decimal</span>
+<span class="var">activo</span>   = <span class="kw">True</span>            <span class="cm"># bool — verdadero/falso</span>
+<span class="var">nada</span>     = <span class="kw">None</span>            <span class="cm"># None — sin valor</span>
+
+<span class="cm"># Ver qué tipo tiene una variable</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="var">nombre</span>))         <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="var">edad</span>))           <span class="cm"># &lt;class 'int'&gt;</span>
+
+<span class="cm"># Convertir tipos</span>
+<span class="var">edad_texto</span> = <span class="fn">str</span>(<span class="var">edad</span>)      <span class="cm"># "28" — ahora es texto</span>
+<span class="var">numero</span>     = <span class="fn">int</span>(<span class="st">"42"</span>)      <span class="cm"># 42   — ahora es número</span>
+<span class="var">decimal</span>    = <span class="fn">float</span>(<span class="st">"3.14"</span>) <span class="cm"># 3.14 — ahora es decimal</span>
+
+<span class="cm"># f-strings: la forma moderna de construir texto</span>
+<span class="fn">print</span>(<span class="st">f"Hola {<span class="var">nombre</span>}, tienes {<span class="var">edad</span>} años"</span>)
+<span class="cm"># → "Hola Ana, tienes 28 años"</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">➕</span>Operaciones</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — operadores</span>
+      </div>
+      <pre><code><span class="cm"># ─── MATEMÁTICOS ───</span>
+<span class="nm">10</span> + <span class="nm">3</span>    <span class="cm"># 13     suma</span>
+<span class="nm">10</span> - <span class="nm">3</span>    <span class="cm"># 7      resta</span>
+<span class="nm">10</span> * <span class="nm">3</span>    <span class="cm"># 30     multiplicación</span>
+<span class="nm">10</span> / <span class="nm">3</span>    <span class="cm"># 3.333  división (siempre da float)</span>
+<span class="nm">10</span> // <span class="nm">3</span>   <span class="cm"># 3      división entera (sin decimales)</span>
+<span class="nm">10</span> % <span class="nm">3</span>    <span class="cm"># 1      módulo (el resto de la división)</span>
+<span class="nm">2</span> ** <span class="nm">8</span>    <span class="cm"># 256    potencia</span>
+
+<span class="cm"># ─── COMPARACIÓN (dan True o False) ───</span>
+<span class="nm">5</span> == <span class="nm">5</span>    <span class="cm"># True   igual</span>
+<span class="nm">5</span> != <span class="nm">3</span>    <span class="cm"># True   distinto</span>
+<span class="nm">5</span> > <span class="nm">3</span>     <span class="cm"># True   mayor que</span>
+<span class="nm">5</span> < <span class="nm">3</span>     <span class="cm"># False  menor que</span>
+<span class="nm">5</span> >= <span class="nm">5</span>    <span class="cm"># True   mayor o igual</span>
+
+<span class="cm"># ─── LÓGICOS ───</span>
+<span class="kw">True</span> <span class="kw">and</span> <span class="kw">False</span>   <span class="cm"># False  — ambos deben ser True</span>
+<span class="kw">True</span> <span class="kw">or</span>  <span class="kw">False</span>   <span class="cm"># True   — basta con uno True</span>
+<span class="kw">not</span> <span class="kw">True</span>         <span class="cm"># False  — invierte</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🔀</span>Condicionales y Bucles</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — if / for / while</span>
+      </div>
+      <pre><code><span class="cm"># ─── CONDICIONAL: tomar decisiones ───</span>
+<span class="var">edad</span> = <span class="nm">20</span>
+
+<span class="kw">if</span> <span class="var">edad</span> >= <span class="nm">18</span>:
+    <span class="fn">print</span>(<span class="st">"Mayor de edad"</span>)
+<span class="kw">elif</span> <span class="var">edad</span> >= <span class="nm">13</span>:
+    <span class="fn">print</span>(<span class="st">"Adolescente"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="st">"Niño"</span>)
+
+<span class="cm"># ─── FOR: repetir un número conocido de veces ───</span>
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>):          <span class="cm"># i va de 0 a 4</span>
+    <span class="fn">print</span>(<span class="st">f"Vuelta {<span class="var">i</span>}"</span>)
+
+<span class="cm"># FOR sobre una lista</span>
+<span class="var">colores</span> = [<span class="st">"rojo"</span>, <span class="st">"verde"</span>, <span class="st">"azul"</span>]
+<span class="kw">for</span> <span class="var">color</span> <span class="kw">in</span> <span class="var">colores</span>:
+    <span class="fn">print</span>(<span class="var">color</span>)
+
+<span class="cm"># ─── WHILE: repetir mientras algo sea verdad ───</span>
+<span class="var">intentos</span> = <span class="nm">0</span>
+<span class="kw">while</span> <span class="var">intentos</span> < <span class="nm">3</span>:
+    <span class="fn">print</span>(<span class="st">f"Intento {<span class="var">intentos</span> + <span class="nm">1</span>}"</span>)
+    <span class="var">intentos</span> += <span class="nm">1</span>      <span class="cm"># en Python NO existe intentos++</span>
+
+<span class="cm"># break: salir del bucle antes</span>
+<span class="kw">for</span> <span class="var">n</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">10</span>):
+    <span class="kw">if</span> <span class="var">n</span> == <span class="nm">5</span>:
+        <span class="kw">break</span>          <span class="cm"># para cuando n llega a 5</span>
+    <span class="fn">print</span>(<span class="var">n</span>)</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📋</span>Listas</h2>
+    <p class="s-desc">Colección ordenada y modificable. La estructura más usada en Python.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — list</span>
+      </div>
+      <pre><code><span class="var">frutas</span> = [<span class="st">"manzana"</span>, <span class="st">"banana"</span>, <span class="st">"cereza"</span>]
+
+<span class="cm"># Acceder — los índices empiezan en 0</span>
+<span class="var">frutas</span>[<span class="nm">0</span>]            <span class="cm"># "manzana"  (primero)</span>
+<span class="var">frutas</span>[-<span class="nm">1</span>]           <span class="cm"># "cereza"   (último)</span>
+<span class="var">frutas</span>[<span class="nm">0</span>:<span class="nm">2</span>]          <span class="cm"># ["manzana","banana"] (slice)</span>
+
+<span class="cm"># Modificar</span>
+<span class="var">frutas</span>[<span class="nm">1</span>] = <span class="st">"mango"</span>   <span class="cm"># reemplaza "banana"</span>
+
+<span class="cm"># Agregar</span>
+<span class="var">frutas</span>.append(<span class="st">"uva"</span>)          <span class="cm"># agrega al final</span>
+<span class="var">frutas</span>.insert(<span class="nm">1</span>, <span class="st">"kiwi"</span>)     <span class="cm"># inserta en posición 1</span>
+
+<span class="cm"># Eliminar</span>
+<span class="var">frutas</span>.remove(<span class="st">"mango"</span>)       <span class="cm"># elimina por valor</span>
+<span class="var">frutas</span>.pop()                  <span class="cm"># elimina el último</span>
+
+<span class="cm"># Información</span>
+<span class="fn">len</span>(<span class="var">frutas</span>)                   <span class="cm"># cuántos elementos hay</span>
+<span class="st">"uva"</span> <span class="kw">in</span> <span class="var">frutas</span>              <span class="cm"># True si existe</span>
+
+<span class="cm"># List comprehension — crear listas de forma elegante</span>
+<span class="var">cuadrados</span> = [<span class="var">x</span>**<span class="nm">2</span> <span class="kw">for</span> <span class="var">x</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">6</span>)]
+<span class="cm"># → [0, 1, 4, 9, 16, 25]</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🔒</span>Tuplas</h2>
+    <p class="s-desc">Como una lista, pero que no se puede modificar. Perfecta para datos fijos.</p>
+
+    <div class="callout callout-info">
+      <span class="callout-emoji">💡</span>
+      <div class="callout-body">Usa una <strong>tupla</strong> cuando los datos no deben cambiar: coordenadas GPS, colores RGB, configuraciones. Son más rápidas que las listas y communican intención: "esto no cambia".</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — tuple</span>
+      </div>
+      <pre><code><span class="var">coordenada</span> = (<span class="nm">40.7128</span>, <span class="nm">-74.0060</span>)   <span class="cm"># Nueva York</span>
+<span class="var">colores_rgb</span> = (<span class="nm">255</span>, <span class="nm">87</span>, <span class="nm">34</span>)
+
+<span class="cm"># Acceso igual que lista</span>
+<span class="var">coordenada</span>[<span class="nm">0</span>]       <span class="cm"># 40.7128</span>
+
+<span class="cm"># Desempaquetado — muy útil</span>
+<span class="var">latitud</span>, <span class="var">longitud</span> = <span class="var">coordenada</span>
+<span class="fn">print</span>(<span class="var">latitud</span>)       <span class="cm"># 40.7128</span>
+
+<span class="cm"># Swap de variables (truco pythónico)</span>
+<span class="var">a</span>, <span class="var">b</span> = <span class="nm">10</span>, <span class="nm">20</span>
+<span class="var">a</span>, <span class="var">b</span> = <span class="var">b</span>, <span class="var">a</span>         <span class="cm"># ahora a=20, b=10</span>
+
+<span class="cm"># No se puede modificar — esto da error</span>
+<span class="var">coordenada</span>[<span class="nm">0</span>] = <span class="nm">99</span>  <span class="cm"># ❌ TypeError</span>
+
+<span class="cm"># Tupla de un solo elemento — necesita coma</span>
+<span class="var">solo_uno</span> = (<span class="nm">42</span>,)    <span class="cm"># sin la coma sería un int entre paréntesis</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🗂️</span>Diccionarios</h2>
+    <p class="s-desc">Guarda datos en pares clave-valor. Como una ficha de contacto: nombre → "Ana", edad → 28.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — dict</span>
+      </div>
+      <pre><code><span class="var">usuario</span> = {
+    <span class="st">"nombre"</span>: <span class="st">"Ana"</span>,
+    <span class="st">"edad"</span>:   <span class="nm">28</span>,
+    <span class="st">"activo"</span>: <span class="kw">True</span>
+}
+
+<span class="cm"># Acceder</span>
+<span class="var">usuario</span>[<span class="st">"nombre"</span>]               <span class="cm"># "Ana"</span>
+<span class="var">usuario</span>.get(<span class="st">"email"</span>, <span class="st">"N/A"</span>)     <span class="cm"># "N/A" — sin error si no existe</span>
+
+<span class="cm"># Modificar y agregar</span>
+<span class="var">usuario</span>[<span class="st">"edad"</span>]  = <span class="nm">29</span>
+<span class="var">usuario</span>[<span class="st">"email"</span>] = <span class="st">"ana@mail.com"</span>
+
+<span class="cm"># Eliminar</span>
+<span class="kw">del</span> <span class="var">usuario</span>[<span class="st">"activo"</span>]
+<span class="var">usuario</span>.pop(<span class="st">"email"</span>)
+
+<span class="cm"># Iterar</span>
+<span class="kw">for</span> <span class="var">clave</span>, <span class="var">valor</span> <span class="kw">in</span> <span class="var">usuario</span>.items():
+    <span class="fn">print</span>(<span class="st">f"{<span class="var">clave</span>}: {<span class="var">valor</span>}"</span>)
+
+<span class="cm"># Verificar si existe una clave</span>
+<span class="st">"nombre"</span> <span class="kw">in</span> <span class="var">usuario</span>            <span class="cm"># True</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">⭕</span>Sets (conjuntos)</h2>
+    <p class="s-desc">Colección sin duplicados. Perfecta para cuando quieres valores únicos o hacer operaciones matemáticas entre grupos.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — set</span>
+      </div>
+      <pre><code><span class="cm"># Los duplicados se eliminan automáticamente</span>
+<span class="var">numeros</span> = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">2</span>, <span class="nm">1</span>}
+<span class="fn">print</span>(<span class="var">numeros</span>)          <span class="cm"># {1, 2, 3}</span>
+
+<span class="cm"># Truco: eliminar duplicados de una lista</span>
+<span class="var">lista</span>    = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">3</span>, <span class="nm">3</span>]
+<span class="var">sin_dup</span>  = <span class="fn">list</span>(<span class="fn">set</span>(<span class="var">lista</span>))
+<span class="fn">print</span>(<span class="var">sin_dup</span>)           <span class="cm"># [1, 2, 3]</span>
+
+<span class="cm"># Operaciones de conjuntos</span>
+<span class="var">a</span> = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>}
+<span class="var">b</span> = {<span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>, <span class="nm">6</span>}
+
+<span class="var">a</span> | <span class="var">b</span>    <span class="cm"># {1,2,3,4,5,6}  — unión: todo</span>
+<span class="var">a</span> & <span class="var">b</span>    <span class="cm"># {3, 4}         — intersección: lo común</span>
+<span class="var">a</span> - <span class="var">b</span>    <span class="cm"># {1, 2}         — diferencia: solo en a</span>
+
+<span class="cm"># Agregar y eliminar</span>
+<span class="var">a</span>.add(<span class="nm">10</span>)
+<span class="var">a</span>.discard(<span class="nm">99</span>)   <span class="cm"># no da error si no existe</span></code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">⚙️</span>Funciones</h2>
+    <p class="s-desc">Una función es un bloque de código con nombre que hace una tarea específica. Lo defines una vez, lo usas mil veces.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">python — funciones</span>
+      </div>
+      <pre><code><span class="cm"># Función básica</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(<span class="var">nombre</span>):
+    <span class="kw">return</span> <span class="st">f"¡Hola, {<span class="var">nombre</span>}!"</span>
+
+<span class="fn">saludar</span>(<span class="st">"Ana"</span>)         <span class="cm"># "¡Hola, Ana!"</span>
+
+<span class="cm"># Parámetro con valor por defecto</span>
+<span class="kw">def</span> <span class="fn">presentar</span>(<span class="var">nombre</span>, <span class="var">rol</span>=<span class="st">"estudiante"</span>):
+    <span class="kw">return</span> <span class="st">f"{<span class="var">nombre</span>} es {<span class="var">rol</span>}"</span>
+
+<span class="fn">presentar</span>(<span class="st">"Ana"</span>)                <span class="cm"># "Ana es estudiante"</span>
+<span class="fn">presentar</span>(<span class="st">"Luis"</span>, <span class="st">"instructor"</span>) <span class="cm"># "Luis es instructor"</span>
+
+<span class="cm"># Retornar múltiples valores</span>
+<span class="kw">def</span> <span class="fn">stats</span>(<span class="var">numeros</span>):
+    <span class="kw">return</span> <span class="fn">min</span>(<span class="var">numeros</span>), <span class="fn">max</span>(<span class="var">numeros</span>), <span class="fn">sum</span>(<span class="var">numeros</span>)
+
+<span class="var">minimo</span>, <span class="var">maximo</span>, <span class="var">total</span> = <span class="fn">stats</span>([<span class="nm">3</span>, <span class="nm">1</span>, <span class="nm">7</span>, <span class="nm">2</span>])
+
+<span class="cm"># Lambda: función de una línea</span>
+<span class="var">doble</span> = <span class="kw">lambda</span> <span class="var">x</span>: <span class="var">x</span> * <span class="nm">2</span>
+<span class="fn">doble</span>(<span class="nm">5</span>)               <span class="cm"># 10</span></code></pre>
+    </div>
+
+  </section>
+
+  <footer class="guide-footer">
+    <div class="footer-brand">Dev<span>Path</span> — Python</div>
+    <div class="footer-note">Siguiente: HTML →</div>
+  </footer>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS — DevPath</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --accent:     #0891b2;
+      --accent-rgb: 8,145,178;
+      --accent-lt:  #ecfeff;
+      --accent2:    #0e7490;
+    }
+    .tab-btn.active { color: var(--accent); }
+
+    /* Demo boxes para CSS en vivo */
+    .demo-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 12px 0 20px;
+      font-size: 14px;
+    }
+    .demo-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="navbar-logo">🚀</div>
+    <span class="navbar-name">Dev<span>Path</span></span>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">🏠 Inicio</a></li>
+    <li><a href="python.html"><span class="lang-dot" style="background:#3b82f6"></span>Python</a></li>
+    <li><a href="html.html"><span class="lang-dot" style="background:#ea580c"></span>HTML</a></li>
+    <li><a href="css.html" class="active"><span class="lang-dot" style="background:#0891b2"></span>CSS</a></li>
+  </ul>
+</nav>
+
+<div class="guide-wrap">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow" style="background:#ecfeff;color:#0891b2;border-color:rgba(8,145,178,0.2)">🎨 Lenguaje de Estilo</div>
+    <h1>CSS</h1>
+    <p class="hero-desc">El lenguaje que transforma un documento aburrido en una página bella. Sin CSS, toda la web se vería como un archivo de texto.</p>
+    <div class="hero-badge-row">
+      <span class="tag tag-blue">Cascading Style Sheets</span>
+      <span class="tag tag-green">Diseño Visual</span>
+      <span class="tag tag-orange">No es programación</span>
+      <span class="tag tag-gray">Desde 1996</span>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="showTab('resumen',this)">📖 Resumen</button>
+    <button class="tab-btn"        onclick="showTab('propiedades',this)">🎨 Propiedades</button>
+    <button class="tab-btn"        onclick="showTab('layout',this)">📐 Layout</button>
+  </nav>
+
+  <!-- ══ RESUMEN ══ -->
+  <section id="tab-resumen" class="tab-panel active">
+
+    <h2 class="s-title"><span class="icon">❓</span>¿Qué es CSS y cómo funciona?</h2>
+
+    <div class="card card-accent">
+      <p>
+        CSS significa <strong>Cascading Style Sheets</strong> (Hojas de Estilo en Cascada).
+        Es el lenguaje que controla cómo se <em>ve</em> el HTML: colores, tamaños, fuentes,
+        márgenes, animaciones, disposición de columnas y todo lo visual.
+      </p>
+      <p>
+        CSS es <strong>separado del HTML</strong> a propósito. El HTML dice <em>qué hay</em>,
+        el CSS dice <em>cómo se ve</em>. Esta separación hace el código más limpio y te permite
+        cambiar todo el diseño de una web sin tocar el contenido.
+      </p>
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">Analogía del maniquí</div>
+      <p>
+        El HTML es el <strong>maniquí</strong>: tiene forma humana pero es gris y sin vida.
+        El CSS es la <strong>ropa, el maquillaje y los accesorios</strong>: le da color,
+        estilo y personalidad. Puedes cambiar el outfit (CSS) sin cambiar el maniquí (HTML).
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🎯</span>Selectores — ¿a qué elemento aplico el estilo?</h2>
+    <p class="s-desc">Un selector le dice al CSS <em>a qué elementos HTML</em> aplicar las reglas.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — tipos de selectores</span>
+      </div>
+      <pre><code><span class="cm">/* ─── Por etiqueta: aplica a TODOS los p ─── */</span>
+<span class="sel">p</span> {
+  <span class="pr">color</span>: <span class="vl">navy</span>;
+}
+
+<span class="cm">/* ─── Por clase: aplica a todo lo que tenga class="titulo" ─── */</span>
+<span class="sel">.titulo</span> {
+  <span class="pr">font-size</span>: <span class="vl">2rem</span>;
+  <span class="pr">font-weight</span>: <span class="vl">bold</span>;
+}
+
+<span class="cm">/* ─── Por ID: aplica al elemento con id="cabecera" ─── */</span>
+<span class="sel">#cabecera</span> {
+  <span class="pr">background</span>: <span class="vl">#f0f0f0</span>;
+}
+
+<span class="cm">/* ─── Descendiente: párrafos DENTRO de .articulo ─── */</span>
+<span class="sel">.articulo p</span> {
+  <span class="pr">line-height</span>: <span class="vl">1.8</span>;
+}
+
+<span class="cm">/* ─── Pseudo-clase: cuando el mouse pasa por encima ─── */</span>
+<span class="sel">a:hover</span> {
+  <span class="pr">color</span>: <span class="vl">red</span>;
+  <span class="pr">text-decoration</span>: <span class="vl">underline</span>;
+}
+
+<span class="cm">/* ─── Múltiples selectores a la vez ─── */</span>
+<span class="sel">h1, h2, h3</span> {
+  <span class="pr">font-family</span>: <span class="vl">Georgia, serif</span>;
+}</code></pre>
+    </div>
+
+    <table class="guide-table">
+      <thead><tr><th>Selector</th><th>Ejemplo HTML</th><th>CSS que lo apunta</th></tr></thead>
+      <tbody>
+        <tr><td>Etiqueta</td>  <td>&lt;p&gt;Texto&lt;/p&gt;</td>                    <td>p { }</td></tr>
+        <tr><td>Clase</td>     <td>&lt;p class="intro"&gt;</td>                      <td>.intro { }</td></tr>
+        <tr><td>ID</td>        <td>&lt;div id="hero"&gt;</td>                         <td>#hero { }</td></tr>
+        <tr><td>Anidado</td>   <td>&lt;div class="card"&gt;&lt;p&gt;</td>             <td>.card p { }</td></tr>
+        <tr><td>Hover</td>     <td>Cuando el mouse está encima</td>                   <td>a:hover { }</td></tr>
+        <tr><td>Focus</td>     <td>Cuando el campo está seleccionado</td>             <td>input:focus { }</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">💧</span>La Cascada — por qué se llama así</h2>
+
+    <div class="card">
+      <p>
+        "Cascada" significa que cuando múltiples reglas aplican al mismo elemento, CSS tiene
+        reglas de <strong>prioridad</strong> para decidir cuál gana. De menor a mayor prioridad:
+      </p>
+      <ol style="margin:12px 0 0 20px;line-height:2">
+        <li>Estilos del navegador (los básicos que ya trae)</li>
+        <li>Hoja de estilos externa (.css)</li>
+        <li>Estilos en la etiqueta <em>&lt;style&gt;</em> dentro del HTML</li>
+        <li>Atributo <em>style=""</em> directo en la etiqueta</li>
+        <li><em>!important</em> — sobreescribe todo (úsalo con cuidado)</li>
+      </ol>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-emoji">⚠️</span>
+      <div class="callout-body">
+        Una clase es más específica que una etiqueta. Un ID es más específico que una clase. Cuanto más específico el selector, más prioridad tiene. <strong>Si tu CSS "no funciona", probablemente otro selector más específico lo está sobrescribiendo.</strong>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📦</span>El Box Model — cómo se calcula el tamaño</h2>
+    <p class="s-desc">Todo elemento HTML es una caja rectangular. Entender el Box Model es fundamental.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — box model</span>
+      </div>
+      <pre><code><span class="sel">.caja</span> {
+  <span class="pr">width</span>:   <span class="vl">300px</span>;   <span class="cm">/* ancho del contenido */</span>
+  <span class="pr">height</span>:  <span class="vl">200px</span>;   <span class="cm">/* alto del contenido */</span>
+
+  <span class="pr">padding</span>: <span class="vl">20px</span>;    <span class="cm">/* espacio INTERNO (entre borde y contenido) */</span>
+  <span class="pr">border</span>:  <span class="vl">2px solid black</span>;  <span class="cm">/* borde visible */</span>
+  <span class="pr">margin</span>:  <span class="vl">16px</span>;    <span class="cm">/* espacio EXTERNO (empuja otros elementos) */</span>
+
+  <span class="cm">/* box-sizing: el ancho incluye padding y border */</span>
+  <span class="pr">box-sizing</span>: <span class="vl">border-box</span>;  <span class="cm">/* SIEMPRE ponlo — evita sorpresas */</span>
+}
+
+<span class="cm">/* Atajos para padding/margin */</span>
+<span class="pr">padding</span>: <span class="vl">10px</span>;              <span class="cm">/* todos los lados igual */</span>
+<span class="pr">padding</span>: <span class="vl">10px 20px</span>;         <span class="cm">/* vertical | horizontal */</span>
+<span class="pr">padding</span>: <span class="vl">5px 10px 15px 20px</span>;<span class="cm">/* arriba | derecha | abajo | izquierda */</span></code></pre>
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-emoji">💡</span>
+      <div class="callout-body">
+        <strong>Regla de oro:</strong> pon <em>*, *::before, *::after &#123; box-sizing: border-box; &#125;</em> al inicio de todo CSS. Así el width que declaras es exactamente el ancho que ves — sin sorpresas por padding y border.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ PROPIEDADES ══ -->
+  <section id="tab-propiedades" class="tab-panel">
+
+    <h2 class="s-title"><span class="icon">🖊️</span>Tipografía</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — texto y fuentes</span>
+      </div>
+      <pre><code><span class="sel">p</span> {
+  <span class="pr">font-family</span>:    <span class="vl">'Georgia', serif</span>;   <span class="cm">/* fuente — siempre pon una de reserva */</span>
+  <span class="pr">font-size</span>:      <span class="vl">16px</span>;               <span class="cm">/* tamaño */</span>
+  <span class="pr">font-weight</span>:    <span class="vl">400</span>;                <span class="cm">/* grosor: 100-900, 400=normal 700=bold */</span>
+  <span class="pr">font-style</span>:     <span class="vl">italic</span>;             <span class="cm">/* cursiva */</span>
+  <span class="pr">line-height</span>:    <span class="vl">1.6</span>;                <span class="cm">/* interlineado (sin unidad = multiplicador) */</span>
+  <span class="pr">letter-spacing</span>: <span class="vl">0.05em</span>;            <span class="cm">/* espacio entre letras */</span>
+  <span class="pr">text-align</span>:     <span class="vl">left</span>;               <span class="cm">/* left | center | right | justify */</span>
+  <span class="pr">text-decoration</span>:<span class="vl">underline</span>;          <span class="cm">/* subrayado, tachado, etc. */</span>
+  <span class="pr">text-transform</span>: <span class="vl">uppercase</span>;          <span class="cm">/* MAYÚSCULAS, minúsculas, Capitalize */</span>
+  <span class="pr">color</span>:          <span class="vl">#333333</span>;            <span class="cm">/* color del texto */</span>
+}
+
+<span class="cm">/* Importar fuente de Google Fonts */</span>
+<span class="sel">@import</span> <span class="vl">url('https://fonts.googleapis.com/css2?family=Roboto&display=swap')</span>;
+
+<span class="sel">body</span> {
+  <span class="pr">font-family</span>: <span class="vl">'Roboto', sans-serif</span>;
+}</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🎨</span>Colores y fondos</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — colores</span>
+      </div>
+      <pre><code><span class="sel">.elemento</span> {
+  <span class="cm">/* Formas de escribir colores */</span>
+  <span class="pr">color</span>: <span class="vl">red</span>;                  <span class="cm">/* nombre (hay ~140 nombres)</span>
+  <span class="pr">color</span>: <span class="vl">#ff0000</span>;             <span class="cm">/* hexadecimal — el más usado</span>
+  <span class="pr">color</span>: <span class="vl">rgb(255, 0, 0)</span>;      <span class="cm">/* RGB — rojo, verde, azul (0-255)</span>
+  <span class="pr">color</span>: <span class="vl">rgba(255, 0, 0, 0.5)</span>;<span class="cm">/* RGBA — último valor = opacidad</span>
+  <span class="pr">color</span>: <span class="vl">hsl(0, 100%, 50%)</span>;   <span class="cm">/* HSL — tono, saturación, luminosidad</span>
+
+  <span class="cm">/* Fondos */</span>
+  <span class="pr">background-color</span>: <span class="vl">#f5f5f5</span>;
+  <span class="pr">background-image</span>: <span class="vl">url('foto.jpg')</span>;
+  <span class="pr">background-size</span>:  <span class="vl">cover</span>;        <span class="cm">/* cover | contain | 100% */</span>
+  <span class="pr">background-position</span>: <span class="vl">center</span>;
+
+  <span class="cm">/* Degradado */</span>
+  <span class="pr">background</span>: <span class="vl">linear-gradient(135deg, #667eea, #764ba2)</span>;
+  <span class="pr">background</span>: <span class="vl">radial-gradient(circle, #f093fb, #f5576c)</span>;
+
+  <span class="cm">/* Opacidad total del elemento (0=invisible, 1=visible) */</span>
+  <span class="pr">opacity</span>: <span class="vl">0.8</span>;
+}</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🔲</span>Bordes y sombras</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — bordes y sombras</span>
+      </div>
+      <pre><code><span class="sel">.tarjeta</span> {
+  <span class="cm">/* Borde */</span>
+  <span class="pr">border</span>:        <span class="vl">1px solid #e0e0e0</span>;  <span class="cm">/* grosor tipo color */</span>
+  <span class="pr">border-radius</span>: <span class="vl">12px</span>;               <span class="cm">/* esquinas redondeadas */</span>
+  <span class="pr">border-radius</span>: <span class="vl">50%</span>;                <span class="cm">/* círculo perfecto */</span>
+
+  <span class="cm">/* Solo algunos lados */</span>
+  <span class="pr">border-top</span>:    <span class="vl">3px solid blue</span>;
+  <span class="pr">border-bottom</span>: <span class="vl">none</span>;
+
+  <span class="cm">/* Sombra de caja */</span>
+  <span class="pr">box-shadow</span>: <span class="vl">0 4px 16px rgba(0,0,0,0.1)</span>;
+  <span class="cm">/*           X  Y    difuminado  color */</span>
+
+  <span class="cm">/* Múltiples sombras */</span>
+  <span class="pr">box-shadow</span>: <span class="vl">0 1px 3px rgba(0,0,0,0.1),
+               0 8px 24px rgba(0,0,0,0.07)</span>;
+
+  <span class="cm">/* Sombra de texto */</span>
+  <span class="pr">text-shadow</span>: <span class="vl">1px 1px 3px rgba(0,0,0,0.3)</span>;
+}</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">✨</span>Transiciones y animaciones básicas</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — transiciones</span>
+      </div>
+      <pre><code><span class="sel">.boton</span> {
+  <span class="pr">background</span>:  <span class="vl">#2563eb</span>;
+  <span class="pr">color</span>:       <span class="vl">white</span>;
+  <span class="pr">padding</span>:     <span class="vl">12px 24px</span>;
+  <span class="pr">border-radius</span>: <span class="vl">8px</span>;
+  <span class="pr">border</span>:      <span class="vl">none</span>;
+  <span class="pr">cursor</span>:      <span class="vl">pointer</span>;
+
+  <span class="cm">/* Transición suave al cambiar propiedades */</span>
+  <span class="pr">transition</span>: <span class="vl">all 0.2s ease</span>;
+  <span class="cm">/*           qué  duración curva */</span>
+}
+
+<span class="sel">.boton:hover</span> {
+  <span class="pr">background</span>:  <span class="vl">#1d4ed8</span>;      <span class="cm">/* oscurece al hover */</span>
+  <span class="pr">transform</span>:   <span class="vl">translateY(-2px)</span>; <span class="cm">/* sube 2px */</span>
+  <span class="pr">box-shadow</span>:  <span class="vl">0 8px 20px rgba(37,99,235,0.3)</span>;
+}
+
+<span class="cm">/* Animación con @keyframes */</span>
+<span class="sel">@keyframes</span> aparecer {
+  <span class="vl">from</span> { <span class="pr">opacity</span>: <span class="vl">0</span>; <span class="pr">transform</span>: <span class="vl">translateY(20px)</span>; }
+  <span class="vl">to</span>   { <span class="pr">opacity</span>: <span class="vl">1</span>; <span class="pr">transform</span>: <span class="vl">translateY(0)</span>; }
+}
+
+<span class="sel">.card</span> {
+  <span class="pr">animation</span>: <span class="vl">aparecer 0.4s ease forwards</span>;
+}</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📱</span>Media Queries — diseño responsive</h2>
+    <p class="s-desc">Permite que tu página se vea bien en móvil, tablet y escritorio.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — media queries</span>
+      </div>
+      <pre><code><span class="cm">/* Estilos base — para todos */</span>
+<span class="sel">.contenedor</span> {
+  <span class="pr">width</span>: <span class="vl">100%</span>;
+  <span class="pr">padding</span>: <span class="vl">0 16px</span>;
+}
+
+<span class="cm">/* Tablet (768px o más) */</span>
+<span class="sel">@media (min-width: 768px)</span> {
+  <span class="sel">.contenedor</span> {
+    <span class="pr">max-width</span>: <span class="vl">720px</span>;
+    <span class="pr">margin</span>: <span class="vl">0 auto</span>;
+  }
+}
+
+<span class="cm">/* Escritorio (1024px o más) */</span>
+<span class="sel">@media (min-width: 1024px)</span> {
+  <span class="sel">.contenedor</span> {
+    <span class="pr">max-width</span>: <span class="vl">960px</span>;
+  }
+  <span class="sel">.columnas</span> {
+    <span class="pr">display</span>: <span class="vl">flex</span>;           <span class="cm">/* en escritorio, en fila */</span>
+    <span class="pr">gap</span>: <span class="vl">24px</span>;
+  }
+}
+
+<span class="cm">/* Solo en móvil (máximo 767px) */</span>
+<span class="sel">@media (max-width: 767px)</span> {
+  <span class="sel">.menu</span> {
+    <span class="pr">display</span>: <span class="vl">none</span>;          <span class="cm">/* ocultar en móvil */</span>
+  }
+}</code></pre>
+    </div>
+
+  </section>
+
+  <!-- ══ LAYOUT ══ -->
+  <section id="tab-layout" class="tab-panel">
+
+    <h2 class="s-title"><span class="icon">📐</span>Display — cómo se comporta un elemento</h2>
+
+    <table class="guide-table">
+      <thead><tr><th>display</th><th>Comportamiento</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td>block</td>       <td>Ocupa toda la línea. El siguiente va abajo.</td>        <td>Secciones, divs, párrafos</td></tr>
+        <tr><td>inline</td>      <td>Se queda en la misma línea. No acepta width/height.</td><td>Links, span, texto</td></tr>
+        <tr><td>inline-block</td><td>En línea pero acepta width y height.</td>               <td>Botones, íconos con texto</td></tr>
+        <tr><td>flex</td>        <td>Alinea hijos en fila o columna.</td>                    <td>Navbars, tarjetas, centrado</td></tr>
+        <tr><td>grid</td>        <td>Cuadrícula de filas y columnas.</td>                    <td>Layouts complejos, galerías</td></tr>
+        <tr><td>none</td>        <td>Desaparece completamente.</td>                          <td>Ocultar elementos</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">➡️</span>Flexbox — el sistema más usado</h2>
+    <p class="s-desc">Flexbox es la forma moderna de organizar elementos en una fila o columna. Es la herramienta de layout más usada en el frontend actual.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — flexbox</span>
+      </div>
+      <pre><code><span class="cm">/* El contenedor flex controla cómo se acomodan sus hijos */</span>
+<span class="sel">.contenedor</span> {
+  <span class="pr">display</span>:         <span class="vl">flex</span>;
+
+  <span class="cm">/* Dirección */</span>
+  <span class="pr">flex-direction</span>:  <span class="vl">row</span>;          <span class="cm">/* row | column | row-reverse */</span>
+
+  <span class="cm">/* Alineación horizontal */</span>
+  <span class="pr">justify-content</span>: <span class="vl">center</span>;       <span class="cm">/* flex-start | flex-end | center | space-between | space-around */</span>
+
+  <span class="cm">/* Alineación vertical */</span>
+  <span class="pr">align-items</span>:     <span class="vl">center</span>;       <span class="cm">/* flex-start | flex-end | center | stretch */</span>
+
+  <span class="cm">/* Separación entre hijos */</span>
+  <span class="pr">gap</span>:             <span class="vl">16px</span>;
+
+  <span class="cm">/* ¿Se envuelve si no cabe? */</span>
+  <span class="pr">flex-wrap</span>:       <span class="vl">wrap</span>;         <span class="cm">/* nowrap (por defecto) | wrap */</span>
+}
+
+<span class="cm">/* Centrar algo perfectamente */</span>
+<span class="sel">.centrar</span> {
+  <span class="pr">display</span>:         <span class="vl">flex</span>;
+  <span class="pr">justify-content</span>: <span class="vl">center</span>;
+  <span class="pr">align-items</span>:     <span class="vl">center</span>;
+  <span class="pr">min-height</span>:      <span class="vl">100vh</span>;        <span class="cm">/* toda la pantalla */</span>
+}
+
+<span class="cm">/* Hijo que crece para ocupar espacio disponible */</span>
+<span class="sel">.hijo-flexible</span> {
+  <span class="pr">flex</span>: <span class="vl">1</span>;                        <span class="cm">/* crece para llenar el espacio */</span>
+}</code></pre>
+    </div>
+
+    <div class="callout callout-tip">
+      <span class="callout-emoji">🎯</span>
+      <div class="callout-body">
+        <strong>Truco más útil de Flexbox:</strong> para centrar algo perfectamente en la pantalla usa <em>display: flex; justify-content: center; align-items: center;</em> en el contenedor padre. Funciona para cualquier tamaño de pantalla.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">⬜</span>CSS Grid — para layouts complejos</h2>
+    <p class="s-desc">Grid permite crear cuadrículas de filas y columnas. Ideal para páginas completas, galerías y dashboards.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — grid</span>
+      </div>
+      <pre><code><span class="cm">/* Cuadrícula de 3 columnas iguales */</span>
+<span class="sel">.galeria</span> {
+  <span class="pr">display</span>:               <span class="vl">grid</span>;
+  <span class="pr">grid-template-columns</span>: <span class="vl">1fr 1fr 1fr</span>;   <span class="cm">/* 3 columnas iguales */</span>
+  <span class="pr">gap</span>:                   <span class="vl">20px</span>;
+}
+
+<span class="cm">/* Columnas que se adaptan solas al espacio */</span>
+<span class="sel">.galeria-auto</span> {
+  <span class="pr">display</span>:               <span class="vl">grid</span>;
+  <span class="pr">grid-template-columns</span>: <span class="vl">repeat(auto-fill, minmax(250px, 1fr))</span>;
+  <span class="cm">/* crea tantas columnas como quepan, mínimo 250px */</span>
+  <span class="pr">gap</span>:                   <span class="vl">16px</span>;
+}
+
+<span class="cm">/* Layout de página clásico */</span>
+<span class="sel">.pagina</span> {
+  <span class="pr">display</span>:             <span class="vl">grid</span>;
+  <span class="pr">grid-template-areas</span>:
+    <span class="vl">"header header"</span>
+    <span class="vl">"sidebar main"</span>
+    <span class="vl">"footer footer"</span>;
+  <span class="pr">grid-template-columns</span>: <span class="vl">250px 1fr</span>;
+  <span class="pr">grid-template-rows</span>:    <span class="vl">60px 1fr 50px</span>;
+  <span class="pr">min-height</span>:          <span class="vl">100vh</span>;
+}
+
+<span class="sel">.pagina header</span> { <span class="pr">grid-area</span>: <span class="vl">header</span>; }
+<span class="sel">.pagina aside</span>  { <span class="pr">grid-area</span>: <span class="vl">sidebar</span>; }
+<span class="sel">.pagina main</span>   { <span class="pr">grid-area</span>: <span class="vl">main</span>; }
+<span class="sel">.pagina footer</span> { <span class="pr">grid-area</span>: <span class="vl">footer</span>; }</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">📌</span>Position — para controlar la posición exacta</h2>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — position</span>
+      </div>
+      <pre><code><span class="cm">/* static — el valor por defecto. Flujo normal */</span>
+<span class="sel">.normal</span>   { <span class="pr">position</span>: <span class="vl">static</span>; }
+
+<span class="cm">/* relative — se mueve relativo a donde estaría normalmente */</span>
+<span class="sel">.relativo</span> {
+  <span class="pr">position</span>: <span class="vl">relative</span>;
+  <span class="pr">top</span>: <span class="vl">10px</span>;    <span class="cm">/* baja 10px de su posición normal */</span>
+  <span class="pr">left</span>: <span class="vl">20px</span>;   <span class="cm">/* se mueve 20px a la derecha */</span>
+}
+
+<span class="cm">/* absolute — se posiciona relativo al padre con position:relative */</span>
+<span class="sel">.padre</span>   { <span class="pr">position</span>: <span class="vl">relative</span>; }
+<span class="sel">.absoluto</span> {
+  <span class="pr">position</span>: <span class="vl">absolute</span>;
+  <span class="pr">top</span>:    <span class="vl">0</span>;
+  <span class="pr">right</span>:  <span class="vl">0</span>;     <span class="cm">/* esquina superior derecha del padre */</span>
+}
+
+<span class="cm">/* fixed — se queda fijo en la pantalla al hacer scroll */</span>
+<span class="sel">.navbar</span> {
+  <span class="pr">position</span>: <span class="vl">fixed</span>;
+  <span class="pr">top</span>: <span class="vl">0</span>;
+  <span class="pr">left</span>: <span class="vl">0</span>;
+  <span class="pr">width</span>: <span class="vl">100%</span>;
+  <span class="pr">z-index</span>: <span class="vl">100</span>;  <span class="cm">/* se superpone encima de todo */</span>
+}
+
+<span class="cm">/* sticky — como fixed pero solo dentro de su padre */</span>
+<span class="sel">.tabs</span> {
+  <span class="pr">position</span>: <span class="vl">sticky</span>;
+  <span class="pr">top</span>: <span class="vl">60px</span>;    <span class="cm">/* se pega cuando llega a 60px del tope */</span>
+}</code></pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="s-title"><span class="icon">🎛️</span>Variables CSS — el estándar moderno</h2>
+    <p class="s-desc">Guarda valores reutilizables para mantener tu CSS consistente y fácil de cambiar.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">css — variables (custom properties)</span>
+      </div>
+      <pre><code><span class="cm">/* Declarar variables en :root (disponibles en toda la página) */</span>
+<span class="sel">:root</span> {
+  <span class="pr">--color-primario</span>:   <span class="vl">#2563eb</span>;
+  <span class="pr">--color-fondo</span>:      <span class="vl">#f8fafc</span>;
+  <span class="pr">--fuente-principal</span>: <span class="vl">'Inter', sans-serif</span>;
+  <span class="pr">--radio-borde</span>:      <span class="vl">8px</span>;
+  <span class="pr">--sombra</span>:           <span class="vl">0 4px 16px rgba(0,0,0,0.08)</span>;
+}
+
+<span class="cm">/* Usar las variables con var() */</span>
+<span class="sel">.boton</span> {
+  <span class="pr">background</span>:    <span class="vl">var(--color-primario)</span>;
+  <span class="pr">border-radius</span>: <span class="vl">var(--radio-borde)</span>;
+  <span class="pr">box-shadow</span>:    <span class="vl">var(--sombra)</span>;
+  <span class="pr">font-family</span>:   <span class="vl">var(--fuente-principal)</span>;
+}
+
+<span class="cm">/* Si cambias --color-primario en :root, cambia en TODA la web */</span></code></pre>
+    </div>
+
+    <div class="callout callout-good">
+      <span class="callout-emoji">✅</span>
+      <div class="callout-body">
+        Las variables CSS son la razón por la que este sitio puede tener diferentes colores en cada página con el mismo CSS. Solo sobreescribimos <em>--accent</em> y todo cambia. Úsalas desde el primer día en tus proyectos — lo agradecerás cuando quieras cambiar el color principal.
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="guide-footer">
+    <div class="footer-brand">Dev<span>Path</span> — CSS</div>
+    <div class="footer-note">Python · HTML · CSS — más próximamente</div>
+  </footer>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

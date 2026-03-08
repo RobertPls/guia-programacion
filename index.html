@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPath — Aprende a programar desde cero</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --accent:     #2563eb;
+      --accent-rgb: 37,99,235;
+      --accent-lt:  #eff6ff;
+      --accent2:    #7c3aed;
+    }
+
+    /* ── Hero especial para index ── */
+    .home-hero {
+      padding: 70px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 60px;
+    }
+
+    .home-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .home-hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: var(--font-display);
+      padding: 0;
+      border: none;
+      font-size: inherit;
+    }
+
+    .home-hero .sub {
+      font-size: 18px;
+      color: var(--ink-3);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .lang-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px 24px;
+      text-decoration: none;
+      display: block;
+      transition: var(--t);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lang-card::after {
+      content: '→';
+      position: absolute;
+      top: 20px; right: 20px;
+      font-size: 18px;
+      color: var(--ink-4);
+      transition: var(--t);
+    }
+
+    .lang-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--lc); }
+    .lang-card:hover::after { color: var(--lc); transform: translateX(3px); }
+
+    .lang-card .emoji { font-size: 34px; margin-bottom: 12px; display: block; }
+    .lang-card .lname {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .lang-card .ltype {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .lang-card .ldesc { font-size: 13.5px; color: var(--ink-3); line-height: 1.55; }
+
+    /* colores individuales */
+    .lc-py   { --lc: #3b82f6; } .lc-py   .ltype { background: #eff6ff; color: #1d4ed8; }
+    .lc-html { --lc: #ea580c; } .lc-html .ltype { background: #fff7ed; color: #c2410c; }
+    .lc-css  { --lc: #0891b2; } .lc-css  .ltype { background: #ecfeff; color: #0e7490; }
+
+    /* ── Secciones de conceptos ── */
+    .big-section {
+      margin: 60px 0 0;
+      padding-top: 60px;
+      border-top: 1px solid var(--border);
+    }
+
+    .big-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .big-desc {
+      font-size: 16px;
+      color: var(--ink-3);
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    /* Comparación frontend/backend */
+    .split-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .split-side {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .split-side.front { border-top: 4px solid #0891b2; }
+    .split-side.back  { border-top: 4px solid #059669; }
+
+    .split-side .ss-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .split-side ul { padding-left: 18px; }
+    .split-side li { font-size: 14.5px; color: var(--ink-2); margin-bottom: 6px; }
+
+    /* Flow diagram */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .flow-node {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .flow-node.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .flow-node.green  { background: var(--green); color: #fff; border-color: var(--green); }
+    .flow-arr { font-size: 18px; color: var(--ink-4); }
+
+    /* Algorithm box */
+    .algo-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 16px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .algo-header {
+      background: var(--bg-2);
+      padding: 12px 20px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .algo-body { padding: 18px 20px; }
+
+    .algo-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .algo-step:last-child { margin-bottom: 0; }
+
+    .algo-dot {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--accent-lt);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(var(--accent-rgb),0.2);
+    }
+
+    .algo-text { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; padding-top: 3px; }
+    .algo-text strong { color: var(--ink); }
+
+    @media (max-width: 600px) {
+      .split-card { grid-template-columns: 1fr; }
+      .home-hero { padding: 44px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <a class="navbar-brand" href="index.html">
+    <div class="navbar-logo">🚀</div>
+    <span class="navbar-name">Dev<span>Path</span></span>
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html" class="active">🏠 Inicio</a></li>
+    <li><a href="python.html"><span class="lang-dot" style="background:#3b82f6"></span>Python</a></li>
+    <li><a href="html.html"><span class="lang-dot" style="background:#ea580c"></span>HTML</a></li>
+    <li><a href="css.html"><span class="lang-dot" style="background:#0891b2"></span>CSS</a></li>
+  </ul>
+</nav>
+
+<div class="guide-wrap">
+
+  <!-- ══ HERO ══ -->
+  <div class="home-hero">
+    <div class="hero-eyebrow" style="margin: 0 auto 20px;">✦ Guía para principiantes</div>
+    <h1>Aprende a programar<br><em>desde cero</em></h1>
+    <p class="sub">
+      Todo lo que necesitas saber para entender cómo funciona el mundo digital,
+      explicado con palabras simples y ejemplos reales.
+    </p>
+  </div>
+
+  <!-- ══ LENGUAJES ══ -->
+  <h2 class="big-title">Elige tu primer lenguaje</h2>
+  <p class="big-desc">
+    Cada guía está pensada para alguien que nunca ha programado.
+    Puedes empezar por cualquiera — aunque si no sabes por dónde, empieza con Python.
+  </p>
+
+  <div class="lang-grid">
+    <a class="lang-card lc-py" href="python.html">
+      <span class="emoji">🐍</span>
+      <div class="lname">Python</div>
+      <span class="ltype">Lenguaje de Programación</span>
+      <p class="ldesc">Ideal para comenzar. Lógica, datos, IA, scripting. El lenguaje más popular del mundo.</p>
+    </a>
+
+    <a class="lang-card lc-html" href="html.html">
+      <span class="emoji">🏗️</span>
+      <div class="lname">HTML</div>
+      <span class="ltype">Lenguaje de Maquetado</span>
+      <p class="ldesc">La estructura de toda página web. Sin HTML, no hay web. Es tu primer ladrillo digital.</p>
+    </a>
+
+    <a class="lang-card lc-css" href="css.html">
+      <span class="emoji">🎨</span>
+      <div class="lname">CSS</div>
+      <span class="ltype">Lenguaje de Estilo</span>
+      <p class="ldesc">Le da color, forma y vida al HTML. Con CSS conviertes una página fea en algo hermoso.</p>
+    </a>
+  </div>
+
+  <!-- ══ LÓGICA DE PROGRAMACIÓN ══ -->
+  <div class="big-section">
+    <h2 class="big-title">¿Qué es programar?</h2>
+    <p class="big-desc">Antes de aprender cualquier lenguaje, entendamos qué significa realmente escribir código.</p>
+
+    <div class="card card-accent">
+      <p>
+        Programar es <strong>darle instrucciones precisas a una computadora</strong> para que resuelva
+        un problema. La computadora hace exactamente lo que le dices — ni más, ni menos.
+        Si las instrucciones están mal, el resultado será incorrecto.
+      </p>
+      <p>
+        Esas instrucciones se escriben en un <strong>lenguaje de programación</strong> — un idioma
+        que tanto tú como la máquina pueden entender.
+      </p>
+    </div>
+
+    <h3 class="s-sub">¿Qué es un algoritmo?</h3>
+
+    <p style="font-size:15.5px;color:var(--ink-2);margin-bottom:16px">
+      Un <strong>algoritmo</strong> es simplemente una <strong>lista de pasos ordenados para resolver algo</strong>.
+      Ya usas algoritmos en tu vida diaria sin saberlo:
+    </p>
+
+    <div class="algo-box">
+      <div class="algo-header">🍳 Algoritmo: hacer un huevo frito</div>
+      <div class="algo-body">
+        <div class="algo-step">
+          <div class="algo-dot">1</div>
+          <div class="algo-text"><strong>Inicio</strong> — Tener huevo, sartén y aceite disponibles</div>
+        </div>
+        <div class="algo-step">
+          <div class="algo-dot">2</div>
+          <div class="algo-text"><strong>Condición</strong> — ¿El aceite está caliente? → Si NO, esperar 30 segundos y volver a revisar</div>
+        </div>
+        <div class="algo-step">
+          <div class="algo-dot">3</div>
+          <div class="algo-text"><strong>Acción</strong> — Romper el huevo y echarlo a la sartén</div>
+        </div>
+        <div class="algo-step">
+          <div class="algo-dot">4</div>
+          <div class="algo-text"><strong>Bucle</strong> — Esperar hasta que el borde esté cocido, revisando cada 10 segundos</div>
+        </div>
+        <div class="algo-step">
+          <div class="algo-dot">5</div>
+          <div class="algo-text"><strong>Fin</strong> — Sacar el huevo y apagar el fuego</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:15px;color:var(--ink-3);margin-top:4px">
+      En código, ese algoritmo tiene los mismos elementos: inicio, condiciones (<em>if</em>), acciones y bucles (<em>while/for</em>).
+    </p>
+
+    <h3 class="s-sub">Los 3 tipos de flujo en todo programa</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">➡️</div>
+        <div class="concept-title">Secuencial</div>
+        <p class="concept-desc">El más simple. Las instrucciones se ejecutan una tras otra, en orden, de arriba hacia abajo.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔀</div>
+        <div class="concept-title">Condicional (if/else)</div>
+        <p class="concept-desc">El programa toma decisiones. "Si pasa A, haz X; si no, haz Y." Permite diferentes caminos.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔄</div>
+        <div class="concept-title">Bucles (loops)</div>
+        <p class="concept-desc">Repite instrucciones mientras se cumpla una condición, o un número fijo de veces.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-dots"><span></span><span></span><span></span></span>
+        <span class="code-lang">pseudocódigo</span>
+      </div>
+      <pre><code><span class="cm">// 1. SECUENCIAL — paso a paso</span>
+guardar nombre = "Ana"
+guardar edad  = 25
+mostrar nombre y edad
+
+<span class="cm">// 2. CONDICIONAL — tomar decisiones</span>
+si edad >= 18:
+    mostrar "Eres mayor de edad"
+si no:
+    mostrar "Eres menor de edad"
+
+<span class="cm">// 3. BUCLE — repetir algo</span>
+repetir 5 veces:
+    mostrar "Hola!"
+
+<span class="cm">// BUCLE MIENTRAS — repetir hasta que algo cambie</span>
+mientras intentos < 3:
+    pedir contraseña al usuario
+    si contraseña es correcta → salir del bucle
+    incrementar intentos en 1</code></pre>
+    </div>
+  </div>
+
+  <!-- ══ VARIABLES Y TIPOS ══ -->
+  <div class="big-section">
+    <h2 class="big-title">Variables y tipos de datos</h2>
+    <p class="big-desc">Una variable es una caja con nombre donde guardas información. El tipo de dato dice qué tipo de cosa puede guardar esa caja.</p>
+
+    <div class="analogy">
+      <div class="analogy-label">Analogía</div>
+      <p>Imagina una variable como un <strong>cajón con una etiqueta</strong>. La etiqueta es el nombre (<em>nombre</em>, <em>edad</em>, <em>precio</em>) y adentro guardas el valor. Puedes cambiar lo que hay dentro en cualquier momento.</p>
+    </div>
+
+    <table class="guide-table">
+      <thead><tr><th>Tipo</th><th>Qué guarda</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Texto (String)</td>  <td>Palabras, frases, caracteres</td>         <td>"Hola mundo", "Ana"</td></tr>
+        <tr><td>Entero (Integer)</td><td>Números sin decimales</td>                 <td>42, -7, 0, 100</td></tr>
+        <tr><td>Decimal (Float)</td> <td>Números con punto decimal</td>             <td>3.14, -0.5, 99.99</td></tr>
+        <tr><td>Booleano (Bool)</td> <td>Solo dos valores: verdadero o falso</td>   <td>true, false</td></tr>
+        <tr><td>Lista (Array)</td>   <td>Varios valores en orden</td>               <td>[1, 2, 3], ["rojo","azul"]</td></tr>
+        <tr><td>Nulo (Null)</td>     <td>Ausencia de valor, "nada"</td>             <td>null, None, undefined</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ EL UNIVERSO WEB ══ -->
+  <div class="big-section">
+    <h2 class="big-title">Frontend vs Backend — ¿dónde vive el código?</h2>
+    <p class="big-desc">Cuando visitas una página web, hay dos mundos trabajando al mismo tiempo: el que ves y el que no ves.</p>
+
+    <div class="flow">
+      <div class="flow-node">🧑 Tú (navegador)</div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node accent">Frontend</div>
+      <span class="flow-arr">⟷</span>
+      <div class="flow-node">🌐 Internet (API)</div>
+      <span class="flow-arr">⟷</span>
+      <div class="flow-node green">Backend</div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node">🗄️ Base de datos</div>
+    </div>
+
+    <div class="split-card">
+      <div class="split-side front">
+        <div class="ss-title">🖥️ Frontend — "el lado del cliente"</div>
+        <p style="font-size:14.5px;color:var(--ink-3);margin-bottom:12px">Lo que el usuario <strong>ve e interactúa</strong>. Corre en el navegador de la persona.</p>
+        <ul>
+          <li><strong>HTML</strong> — estructura la página</li>
+          <li><strong>CSS</strong> — le da estilo y diseño</li>
+          <li><strong>JavaScript</strong> — la hace interactiva</li>
+          <li>Frameworks: React, Vue, Angular</li>
+        </ul>
+        <div class="tags" style="margin-top:12px">
+          <span class="tag tag-orange">HTML</span>
+          <span class="tag tag-blue">CSS</span>
+          <span class="tag tag-green">JavaScript</span>
+        </div>
+      </div>
+      <div class="split-side back">
+        <div class="ss-title">⚙️ Backend — "el lado del servidor"</div>
+        <p style="font-size:14.5px;color:var(--ink-3);margin-bottom:12px">La <strong>lógica oculta</strong> que procesa datos, valida usuarios y conecta con la base de datos.</p>
+        <ul>
+          <li><strong>Python</strong> (Django, Flask)</li>
+          <li><strong>JavaScript</strong> (Node.js)</li>
+          <li><strong>PHP, Java, Go, Ruby</strong></li>
+          <li>Bases de datos: PostgreSQL, MySQL</li>
+        </ul>
+        <div class="tags" style="margin-top:12px">
+          <span class="tag tag-blue">Python</span>
+          <span class="tag tag-green">Node.js</span>
+          <span class="tag tag-purple">PHP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <span class="callout-emoji">💡</span>
+      <div class="callout-body">
+        <strong>Full Stack</strong> es alguien que sabe hacer tanto frontend como backend. No es un superpoder — es simplemente haber aprendido los dos lados con tiempo y práctica.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ API Y TOKEN ══ -->
+  <div class="big-section">
+    <h2 class="big-title">API, Token y conceptos clave del mundo real</h2>
+    <p class="big-desc">Palabras que escucharás todo el tiempo y que son más simples de lo que parecen.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🔌</div>
+        <div class="concept-title">API</div>
+        <p class="concept-desc"><strong>Application Programming Interface.</strong> Es un "menú" que un servicio ofrece para que otros programas pidan cosas. Como pedir comida a domicilio: no entras a la cocina, solo haces el pedido por la app.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔑</div>
+        <div class="concept-title">Token / API Key</div>
+        <p class="concept-desc">Una contraseña secreta que prueba que eres tú quien hace la petición a una API. Como tu credencial de acceso a un edificio. <strong>Nunca la compartas ni la subas a GitHub.</strong></p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📦</div>
+        <div class="concept-title">Librería</div>
+        <p class="concept-desc">Código ya escrito por otros que puedes usar en tu proyecto. En vez de programar todo desde cero, importas una librería que ya resuelve ese problema.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🏗️</div>
+        <div class="concept-title">Framework</div>
+        <p class="concept-desc">Una "estructura con reglas" para construir proyectos más grandes. Es como una plantilla de edificio — ya tiene las paredes maestras, tú pones los muebles. Django, React y Laravel son frameworks.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📤</div>
+        <div class="concept-title">Request / Response</div>
+        <p class="concept-desc">Tu navegador hace un <strong>request</strong> (pedido) al servidor, y el servidor responde con un <strong>response</strong> (la página, los datos). Toda la web funciona así.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🗃️</div>
+        <div class="concept-title">Base de datos</div>
+        <p class="concept-desc">Donde se guarda la información de forma permanente: usuarios, productos, mensajes. Sin base de datos, todo lo que haces en una app se olvida al cerrar.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📋</div>
+        <div class="concept-title">JSON</div>
+        <p class="concept-desc">El formato más popular para enviar datos entre frontend y backend (y en APIs). Es texto estructurado en pares clave-valor, fácil de leer y de escribir.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔒</div>
+        <div class="concept-title">Autenticación</div>
+        <p class="concept-desc">El proceso de verificar que un usuario es quien dice ser. El login es autenticación. Después viene la <strong>autorización</strong>: ¿qué puede hacer ese usuario?</p>
+      </div>
+    </div>
+
+    <div class="analogy">
+      <div class="analogy-label">Analogía — Librería vs Framework</div>
+      <p>
+        Una <strong>librería</strong> es como un martillo: lo tomas cuando lo necesitas y lo usas a tu manera.
+        Un <strong>framework</strong> es como una cocina equipada: ya tiene su orden y sus reglas —
+        debes poner el cuchillo en su lugar — pero a cambio te ahorra construir todo desde cero.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ QUÉ ES EL CÓDIGO ══ -->
+  <div class="big-section">
+    <h2 class="big-title">¿Cómo "ve" la computadora el código?</h2>
+    <p class="big-desc">La computadora no entiende español ni inglés. Solo entiende unos y ceros. Aquí está el camino que recorre tu código.</p>
+
+    <div class="flow" style="justify-content:center">
+      <div class="flow-node">📝 Tu código<br><small style="font-size:11px;color:#aaa">.py / .html</small></div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node accent">Intérprete<br>o Compilador</div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node">🔢 Bytecode<br><small style="font-size:11px;color:#aaa">instrucciones</small></div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node green">💻 CPU<br><small style="font-size:11px;color:#fff">lo ejecuta</small></div>
+    </div>
+
+    <div class="concept-grid" style="margin-top:20px">
+      <div class="concept-card">
+        <div class="concept-icon">🔄</div>
+        <div class="concept-title">Lenguaje Interpretado</div>
+        <p class="concept-desc">Se traduce y ejecuta <strong>línea por línea</strong> al momento de correr. Python, JavaScript y PHP son interpretados. Más flexible, pero generalmente más lento.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">⚡</div>
+        <div class="concept-title">Lenguaje Compilado</div>
+        <p class="concept-desc">Se traduce <strong>todo de una vez</strong> a código máquina antes de ejecutarse. C, C++, Rust. Más rápido, pero debes compilar cada vez que cambias algo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="guide-footer">
+    <div class="footer-brand">Dev<span>Path</span></div>
+    <div class="footer-note">Python · HTML · CSS · más lenguajes próximamente</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
